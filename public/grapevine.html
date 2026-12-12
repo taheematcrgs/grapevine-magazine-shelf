@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Grapevine — CRGS School Magazine</title>
+<meta name="description" content="Read The Grapevine, the e-magazine written by Y7–11 students of Colchester Royal Grammar School.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f4f1ff;--soft:rgba(244,241,255,.7);--edge:rgba(255,255,255,.28);--grape:#8b5cf6;--leaf:#a3e635}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);min-height:100vh;background:#120a24;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#120a24}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;animation:float 18s ease-in-out infinite alternate}
+.b1{width:480px;height:480px;background:#7c3aed;top:-120px;left:-80px}
+.b2{width:380px;height:380px;background:#65a30d;bottom:-100px;right:-60px;animation-delay:-6s}
+.b3{width:300px;height:300px;background:#db2777;top:40%;left:55%;animation-delay:-12s;opacity:.45}
+@keyframes float{to{transform:translate(80px,60px) scale(1.15)}}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 20px 50px -20px rgba(0,0,0,.6);border-radius:28px}
+nav{position:sticky;top:16px;z-index:10;margin:16px auto 0;max-width:1100px;width:calc(100% - 32px);display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-radius:999px}
+.logo{font-family:Fraunces,serif;font-weight:700;font-size:1.3rem}.logo span{color:var(--leaf)}
+nav a{color:var(--soft);text-decoration:none;margin-left:20px;font-size:.92rem}nav a:hover{color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:0 16px 80px}
+.hero{margin-top:48px;padding:56px 40px;text-align:center}
+.hero small{letter-spacing:.2em;text-transform:uppercase;color:var(--leaf);font-size:.75rem;font-weight:600}
+.hero h1{font-family:Fraunces,serif;font-size:clamp(2.6rem,7vw,5rem);line-height:1;margin:16px 0}
+.hero p{color:var(--soft);max-width:560px;margin:0 auto 28px;line-height:1.6}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:12px 22px;border-radius:999px;border:1px solid var(--edge);background:rgba(255,255,255,.14);color:var(--ink);font:600 .95rem Inter,sans-serif;cursor:pointer;transition:.2s;text-decoration:none;margin:4px}
+.btn:hover{background:rgba(255,255,255,.24);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--grape),#c026d3)}
+h2{font-family:Fraunces,serif;font-size:2rem;margin:64px 0 20px}
+.tools input{width:100%;padding:12px 18px;border-radius:999px;color:var(--ink);font:inherit;outline:none;margin-bottom:24px}
+.tools input::placeholder{color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.card{padding:14px;cursor:pointer;transition:.25s}.card:hover{transform:translateY(-6px)}
+.cover{aspect-ratio:3/4;border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.35),transparent 40%)}
+.cover .t{font-family:Fraunces,serif;font-size:1.6rem;font-weight:700}
+.cover .n{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;opacity:.85}
+.card h3{margin:14px 4px 4px;font-size:1rem}.card p{margin:0 4px 6px;color:var(--soft);font-size:.85rem}
+.about{padding:36px;line-height:1.7;color:var(--soft)}
+footer{text-align:center;color:var(--soft);font-size:.85rem;padding:30px}
+#reader{position:fixed;inset:0;z-index:50;display:none;background:rgba(10,5,20,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:16px}
+#reader.open{display:flex;flex-direction:column;gap:12px}
+.rbar{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:999px;gap:10px}
+.rbar b{font-family:Fraunces,serif}
+.page{flex:1;overflow:hidden;display:flex}.page iframe{flex:1;border:0;background:#fff}
+.empty{flex:1;display:grid;place-items:center;text-align:center;padding:30px;color:var(--soft)}
+@media(max-width:640px){nav a{display:none}.hero{padding:40px 20px}.rbar b{display:none}}
+</style>
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<nav class="glass"><div class="logo">🍇 The <span>Grapevine</span></div><div><a href="#issues">Issues</a><a href="#about">About</a></div></nav>
+<main>
+<section class="hero glass">
+<small>Colchester Royal Grammar School</small>
+<h1>The Grapevine</h1>
+<p>The school magazine written, designed and edited by students in Years 7–11. News, features, creative writing and everything heard through the grapevine.</p>
+<button class="btn primary" onclick="openIssue(0)">Read the latest issue →</button><a class="btn" href="#issues">Browse all issues</a>
+</section>
+<h2 id="issues">All issues</h2>
+<div class="tools"><input id="q" class="glass" placeholder="Search issues…" oninput="render()"></div>
+<div class="grid" id="grid"></div>
+<h2 id="about">About us</h2>
+<div class="about glass">The Grapevine is run by students from Year 7 to Year 11 at Colchester Royal Grammar School. Each issue is put together by our team of writers, editors, photographers and designers. Want to contribute? Speak to the editorial team at school.</div>
+</main>
+<footer>© The Grapevine · Colchester Royal Grammar School</footer>
+<div id="reader"><div class="rbar glass"><button class="btn" onclick="step(-1)">‹ Prev</button><b id="rt"></b><div><button class="btn" onclick="step(1)">Next ›</button><button class="btn" onclick="closeIssue()" aria-label="Close">✕</button></div></div><div class="page glass" id="page"></div></div>
+<script>
+/* ===== EDIT YOUR ISSUES HERE =====
+   Put a PDF link in "pdf": a file next to this page (e.g. "issues/winter-2026.pdf")
+   or any public PDF link. Newest issue first. */
+const ISSUES = [
+  {title:"Winter 2026", number:"Issue 12", date:"December 2026", blurb:"Festive features, sports round-up and the big debate.", pdf:"", colors:["#7c3aed","#db2777"]},
+  {title:"Autumn 2026", number:"Issue 11", date:"October 2026", blurb:"Welcome Year 7s, trips abroad and new clubs.", pdf:"", colors:["#65a30d","#0d9488"]},
+  {title:"Summer 2026", number:"Issue 10", date:"July 2026", blurb:"Exam survival tips, sports day and creative writing.", pdf:"", colors:["#f59e0b","#dc2626"]},
+  {title:"Spring 2026", number:"Issue 9", date:"April 2026", blurb:"Science week, staff interviews and puzzles.", pdf:"", colors:["#2563eb","#7c3aed"]}
+];
+let cur=0;const $=id=>document.getElementById(id);
+function render(){const q=$('q').value.toLowerCase();
+ $('grid').innerHTML=ISSUES.map((m,i)=>({m,i})).filter(({m})=>(m.title+m.blurb+m.number).toLowerCase().includes(q))
+ .map(({m,i})=>`<div class="card glass" onclick="openIssue(${i})"><div class="cover" style="background:linear-gradient(150deg,${m.colors[0]},${m.colors[1]})"><div class="n">The Grapevine · ${m.number}</div><div class="t">${m.title}</div></div><h3>${m.title}</h3><p>${m.date} — ${m.blurb}</p></div>`).join('')||'<p style="color:var(--soft)">No issues found.</p>'}
+function openIssue(i){cur=i;const m=ISSUES[i];$('rt').textContent=m.title+' · '+m.number;
+ $('page').innerHTML=m.pdf?`<iframe src="${m.pdf}" title="${m.title}"></iframe>`:`<div class="empty"><div><h3 style="font-family:Fraunces,serif;font-size:1.6rem;color:var(--ink)">${m.title}</h3><p>This issue's PDF hasn't been added yet.</p></div></div>`;
+ $('reader').classList.add('open');document.body.style.overflow='hidden'}
+function closeIssue(){$('reader').classList.remove('open');document.body.style.overflow=''}
+function step(d){openIssue((cur+d+ISSUES.length)%ISSUES.length)}
+addEventListener('keydown',e=>{if(!$('reader').classList.contains('open'))return;if(e.key==='Escape')closeIssue();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+render();
+</script>
+</body>
+</html>
