@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - The magazine site is one standalone static file, public/grapevine.html; the index route only previews it in an iframe. Why: user wants a single static HTML file.
+- GitHub Pages deploys from .github/workflows/deploy-pages.yml, which publishes public/grapevine.html as index.html together with the PDFs in public/. Issue PDFs must live in public/ and be referenced by bare file name, never by an absolute hosted URL. Why: the repo must deploy as a static site with no build step and work under any repo subpath.
