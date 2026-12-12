@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Grapevine — CRGS School Magazine</title>
 <meta name="description" content="Read The Grapevine, the e-magazine written by Y7–11 students of Colchester Royal Grammar School.">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#f4f1ff;--soft:rgba(244,241,255,.7);--edge:rgba(255,255,255,.28);--grape:#8b5cf6;--leaf:#a3e635;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;color:var(--ink);min-height:100vh;background:#120a24;overflow-x:hidden}
+body{font-family:"Google Sans Text","Google Sans",system-ui,sans-serif;color:var(--ink);min-height:100vh;background:#120a24;overflow-x:hidden}
 
 /* ---------- animated background ---------- */
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#120a24}
@@ -39,7 +39,7 @@ body{font-family:Inter,system-ui,sans-serif;color:var(--ink);min-height:100vh;ba
 nav{position:sticky;top:16px;z-index:10;margin:16px auto 0;max-width:1100px;width:calc(100% - 32px);display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-radius:999px;animation:drop .9s var(--ease) both;transition:padding .35s var(--ease),box-shadow .35s,background .35s}
 nav.scrolled{padding:8px 18px;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.07));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 26px 60px -26px rgba(0,0,0,.85)}
 @keyframes drop{from{opacity:0;translate:0 -26px}}
-.logo{font-family:Fraunces,serif;font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:8px}
+.logo{font-family:"Google Sans",system-ui,sans-serif;font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:8px}
 .logo .g{display:inline-block;animation:bob 3.4s ease-in-out infinite}
 .logo span{color:var(--leaf)}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-5px) rotate(8deg)}}
@@ -54,7 +54,7 @@ main{max-width:1100px;margin:0 auto;padding:0 16px 80px}
 .hero::before{content:"";position:absolute;inset:-2px;border-radius:30px;background:conic-gradient(from 0deg,transparent 0 62%,rgba(163,230,53,.5) 74%,rgba(139,92,246,.6) 86%,transparent 100%);animation:spin 9s linear infinite;opacity:.55;filter:blur(14px);z-index:-1}
 @keyframes spin{to{rotate:360deg}}
 .hero small{letter-spacing:.2em;text-transform:uppercase;color:var(--leaf);font-size:.75rem;font-weight:600;display:inline-block;animation:fade-up .9s var(--ease) .15s both}
-.hero h1{font-family:Fraunces,serif;font-size:clamp(2.6rem,7vw,5rem);line-height:1;margin:16px 0}
+.hero h1{font-family:"Google Sans",system-ui,sans-serif;font-size:clamp(2.6rem,7vw,5rem);line-height:1;margin:16px 0}
 .hero h1 .w{display:inline-block;overflow:hidden;padding:0 .05em .14em;margin-bottom:-.14em;vertical-align:bottom}
 .hero h1 .w i{display:inline-block;font-style:normal;animation:word-in 1s var(--ease) both}
 @keyframes word-in{from{opacity:0;translate:0 108%;rotate:-6deg}to{opacity:1;translate:0 0;rotate:0}}
@@ -63,7 +63,7 @@ main{max-width:1100px;margin:0 auto;padding:0 16px 80px}
 @keyframes fade-up{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
 
 /* ---------- buttons ---------- */
-.btn{display:inline-flex;gap:8px;align-items:center;padding:12px 22px;border-radius:999px;border:1px solid var(--edge);background:rgba(255,255,255,.14);color:var(--ink);font:600 .95rem Inter,sans-serif;cursor:pointer;transition:background .25s,transform .25s var(--ease),box-shadow .25s;text-decoration:none;margin:4px;position:relative;overflow:hidden}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:12px 22px;border-radius:999px;border:1px solid var(--edge);background:rgba(255,255,255,.14);color:var(--ink);font:600 .95rem "Google Sans",system-ui,sans-serif;cursor:pointer;transition:background .25s,transform .25s var(--ease),box-shadow .25s;text-decoration:none;margin:4px;position:relative;overflow:hidden}
 .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 32%,rgba(255,255,255,.5) 50%,transparent 68%);translate:-130% 0;transition:translate .8s var(--ease);pointer-events:none}
 .btn:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
 .btn:hover::after{translate:130% 0}
@@ -71,7 +71,7 @@ main{max-width:1100px;margin:0 auto;padding:0 16px 80px}
 .btn.primary{background:linear-gradient(135deg,var(--grape),#c026d3);animation:pulse 3.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(139,92,246,.5)}55%{box-shadow:0 0 0 16px rgba(139,92,246,0)}}
 
-h2{font-family:Fraunces,serif;font-size:2rem;margin:64px 0 20px;position:relative;padding-bottom:10px}
+h2{font-family:"Google Sans",system-ui,sans-serif;font-size:2rem;margin:64px 0 20px;position:relative;padding-bottom:10px}
 h2::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;border-radius:2px;background:linear-gradient(90deg,var(--leaf),var(--grape));transition:width 1s var(--ease) .25s}
 h2.in::after{width:130px}
 
@@ -93,16 +93,15 @@ h2.in::after{width:130px}
 .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.35),transparent 40%)}
 .cover::before{content:"";position:absolute;inset:-40%;z-index:2;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%);translate:-75% 0;transition:translate .9s var(--ease)}
 .card:hover .cover::before{translate:75% 0}
-.cover .t{font-family:Fraunces,serif;font-size:1.6rem;font-weight:700;transition:translate .5s var(--ease)}
+.cover .t{font-family:"Google Sans",system-ui,sans-serif;font-size:1.6rem;font-weight:700;transition:translate .5s var(--ease)}
 .cover .n{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;opacity:.85;transition:translate .5s var(--ease) .05s}
 .card:hover .cover .t{translate:0 -46px}
 .card:hover .cover .n{translate:0 -6px;opacity:.5}
-.read{position:absolute;left:50%;bottom:14px;translate:-50% 160%;z-index:5;padding:7px 16px;border-radius:999px;background:rgba(10,5,20,.5);border:1px solid rgba(255,255,255,.35);font:600 .8rem Inter,sans-serif;letter-spacing:.04em;transition:translate .5s var(--ease)}
+.read{position:absolute;left:50%;bottom:14px;translate:-50% 160%;z-index:5;padding:7px 16px;border-radius:999px;background:rgba(10,5,20,.5);border:1px solid rgba(255,255,255,.35);font:600 .8rem "Google Sans",system-ui,sans-serif;letter-spacing:.04em;transition:translate .5s var(--ease)}
 .card:hover .read{translate:-50% 0}
 .card h3{margin:14px 4px 4px;font-size:1rem}.card p{margin:0 4px 6px;color:var(--soft);font-size:.85rem}
 
-/* ---------- about / footer ---------- */
-.about{padding:36px;line-height:1.7;color:var(--soft)}
+/* ---------- footer ---------- */
 footer{text-align:center;color:var(--soft);font-size:.85rem;padding:30px}
 
 /* ---------- reader ---------- */
@@ -110,7 +109,7 @@ footer{text-align:center;color:var(--soft);font-size:.85rem;padding:30px}
 #reader.open{opacity:1;visibility:visible}
 .rbar{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:999px;gap:10px;translate:0 -30px;opacity:0;transition:translate .6s var(--ease) .05s,opacity .4s .05s}
 #reader.open .rbar{translate:0 0;opacity:1}
-.rbar b{font-family:Fraunces,serif}
+.rbar b{font-family:"Google Sans",system-ui,sans-serif}
 .page{flex:1;overflow:hidden;display:flex;scale:.96;opacity:0;transition:scale .6s var(--ease) .1s,opacity .45s .1s}
 #reader.open .page{scale:1;opacity:1}
 .sheet{flex:1;display:flex;min-width:0;animation:sheet-r .55s var(--ease) both}
@@ -119,6 +118,7 @@ footer{text-align:center;color:var(--soft);font-size:.85rem;padding:30px}
 @keyframes sheet-l{from{opacity:0;translate:-40px 0}to{opacity:1;translate:0 0}}
 .sheet iframe{flex:1;border:0;background:#fff}
 .empty{flex:1;display:grid;place-items:center;text-align:center;padding:30px;color:var(--soft)}
+.empty h3{font-family:"Google Sans",system-ui,sans-serif;font-size:1.6rem;font-weight:700;color:var(--ink)}
 .empty>div{animation:hover-float 4s ease-in-out infinite}
 @keyframes hover-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
 
@@ -129,7 +129,7 @@ footer{text-align:center;color:var(--soft);font-size:.85rem;padding:30px}
 <body>
 <div class="bg" id="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
 <div id="prog"></div>
-<nav class="glass"><div class="logo"><i class="g">🍇</i> The <span>Grapevine</span></div><div><a href="#issues">Issues</a><a href="#about">About</a></div></nav>
+<nav class="glass"><div class="logo"><i class="g">🍇</i> The <span>Grapevine</span></div><div><a href="#issues">Issues</a></div></nav>
 <main>
 <section class="hero glass">
 <small>Colchester Royal Grammar School</small>
@@ -140,8 +140,6 @@ footer{text-align:center;color:var(--soft);font-size:.85rem;padding:30px}
 <h2 id="issues" class="reveal">All issues</h2>
 <div class="tools"><input id="q" class="glass reveal" placeholder="Search issues…" oninput="render()"></div>
 <div class="grid" id="grid"></div>
-<h2 id="about" class="reveal">About us</h2>
-<div class="about glass reveal">The Grapevine is run by students from Year 7 to Year 11 at Colchester Royal Grammar School. Each issue is put together by our team of writers, editors, photographers and designers. Want to contribute? Speak to the editorial team at school.</div>
 </main>
 <footer class="reveal">© The Grapevine · Colchester Royal Grammar School</footer>
 <div id="reader"><div class="rbar glass"><button class="btn" onclick="step(-1)">‹ Prev</button><b id="rt"></b><div><button class="btn" onclick="step(1)">Next ›</button><button class="btn" onclick="closeIssue()" aria-label="Close">✕</button></div></div><div class="page glass" id="page"></div></div>
@@ -163,7 +161,7 @@ function render(){const q=$('q').value.toLowerCase();
  .map(({m,i})=>`<div class="card glass" style="--d:${i}" onclick="openIssue(${i})"><div class="cover" style="background:linear-gradient(150deg,${m.colors[0]},${m.colors[1]})"><div class="n">The Grapevine · ${m.number}</div><div class="t">${m.title}</div><span class="read">Read issue</span></div><span class="glare"></span><h3>${m.title}</h3><p>${m.date} — ${m.blurb}</p></div>`).join('')||'<p style="color:var(--soft)">No issues found.</p>'}
 
 function openIssue(i,dir){cur=i;const m=ISSUES[i];$('rt').textContent=m.title+' · '+m.number;
- const body=m.pdf?`<iframe src="${m.pdf}" title="${m.title}"></iframe>`:`<div class="empty"><div><h3 style="font-family:Fraunces,serif;font-size:1.6rem;color:var(--ink)">${m.title}</h3><p>This issue's PDF hasn't been added yet.</p></div></div>`;
+ const body=m.pdf?`<iframe src="${m.pdf}" title="${m.title}"></iframe>`:`<div class="empty"><div><h3>${m.title}</h3><p>This issue's PDF hasn't been added yet.</p></div></div>`;
  $('page').innerHTML=`<div class="sheet${dir<0?' l':''}">${body}</div>`;
  $('reader').classList.add('open');document.body.style.overflow='hidden'}
 function closeIssue(){$('reader').classList.remove('open');document.body.style.overflow=''}
