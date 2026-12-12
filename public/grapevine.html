@@ -7,65 +7,143 @@
 <meta name="description" content="Read The Grapevine, the e-magazine written by Y7–11 students of Colchester Royal Grammar School.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#f4f1ff;--soft:rgba(244,241,255,.7);--edge:rgba(255,255,255,.28);--grape:#8b5cf6;--leaf:#a3e635}
+:root{--ink:#f4f1ff;--soft:rgba(244,241,255,.7);--edge:rgba(255,255,255,.28);--grape:#8b5cf6;--leaf:#a3e635;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
 body{font-family:Inter,system-ui,sans-serif;color:var(--ink);min-height:100vh;background:#120a24;overflow-x:hidden}
+
+/* ---------- animated background ---------- */
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#120a24}
-.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;animation:float 18s ease-in-out infinite alternate}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;animation:float 18s ease-in-out infinite alternate,morph 14s ease-in-out infinite alternate}
 .b1{width:480px;height:480px;background:#7c3aed;top:-120px;left:-80px}
-.b2{width:380px;height:380px;background:#65a30d;bottom:-100px;right:-60px;animation-delay:-6s}
-.b3{width:300px;height:300px;background:#db2777;top:40%;left:55%;animation-delay:-12s;opacity:.45}
+.b2{width:380px;height:380px;background:#65a30d;bottom:-100px;right:-60px;animation-delay:-6s,-3s}
+.b3{width:300px;height:300px;background:#db2777;top:40%;left:55%;animation-delay:-12s,-8s;opacity:.45}
+.b4{width:340px;height:340px;background:#2563eb;top:12%;left:8%;animation-delay:-3s,-11s;opacity:.4}
 @keyframes float{to{transform:translate(80px,60px) scale(1.15)}}
+@keyframes morph{to{border-radius:42% 58% 63% 37%/47% 42% 58% 53%}}
+.pt{position:absolute;bottom:-60px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(163,230,53,.2));filter:blur(1px);animation:rise linear infinite;pointer-events:none}
+.pt.g{background:none;filter:none;display:grid;place-items:center;font-size:16px;opacity:.28}
+@keyframes rise{0%{transform:translateY(0) translateX(0) rotate(0);opacity:0}12%{opacity:.55}88%{opacity:.45}100%{transform:translateY(-118vh) translateX(var(--x,0)) rotate(420deg);opacity:0}}
+
+/* ---------- scroll progress ---------- */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--leaf),var(--grape),#db2777);box-shadow:0 0 16px rgba(139,92,246,.85);border-radius:0 3px 3px 0}
+
+/* ---------- glass ---------- */
 .glass{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 20px 50px -20px rgba(0,0,0,.6);border-radius:28px}
-nav{position:sticky;top:16px;z-index:10;margin:16px auto 0;max-width:1100px;width:calc(100% - 32px);display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-radius:999px}
-.logo{font-family:Fraunces,serif;font-weight:700;font-size:1.3rem}.logo span{color:var(--leaf)}
-nav a{color:var(--soft);text-decoration:none;margin-left:20px;font-size:.92rem}nav a:hover{color:var(--ink)}
+
+/* ---------- reveal on scroll ---------- */
+.reveal{opacity:0;translate:0 30px;transition:opacity .8s var(--ease),translate .8s var(--ease)}
+.reveal.in{opacity:1;translate:0 0}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:16px;z-index:10;margin:16px auto 0;max-width:1100px;width:calc(100% - 32px);display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-radius:999px;animation:drop .9s var(--ease) both;transition:padding .35s var(--ease),box-shadow .35s,background .35s}
+nav.scrolled{padding:8px 18px;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.07));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 26px 60px -26px rgba(0,0,0,.85)}
+@keyframes drop{from{opacity:0;translate:0 -26px}}
+.logo{font-family:Fraunces,serif;font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:8px}
+.logo .g{display:inline-block;animation:bob 3.4s ease-in-out infinite}
+.logo span{color:var(--leaf)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-5px) rotate(8deg)}}
+nav a{color:var(--soft);text-decoration:none;margin-left:20px;font-size:.92rem;position:relative;transition:color .25s}
+nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-5px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--leaf),var(--grape));transition:right .35s var(--ease)}
+nav a:hover{color:var(--ink)}nav a:hover::after{right:0}
+
 main{max-width:1100px;margin:0 auto;padding:0 16px 80px}
-.hero{margin-top:48px;padding:56px 40px;text-align:center}
-.hero small{letter-spacing:.2em;text-transform:uppercase;color:var(--leaf);font-size:.75rem;font-weight:600}
+
+/* ---------- hero ---------- */
+.hero{margin-top:48px;padding:56px 40px;text-align:center;position:relative;overflow:hidden;transition:transform .5s var(--ease)}
+.hero::before{content:"";position:absolute;inset:-2px;border-radius:30px;background:conic-gradient(from 0deg,transparent 0 62%,rgba(163,230,53,.5) 74%,rgba(139,92,246,.6) 86%,transparent 100%);animation:spin 9s linear infinite;opacity:.55;filter:blur(14px);z-index:-1}
+@keyframes spin{to{rotate:360deg}}
+.hero small{letter-spacing:.2em;text-transform:uppercase;color:var(--leaf);font-size:.75rem;font-weight:600;display:inline-block;animation:fade-up .9s var(--ease) .15s both}
 .hero h1{font-family:Fraunces,serif;font-size:clamp(2.6rem,7vw,5rem);line-height:1;margin:16px 0}
-.hero p{color:var(--soft);max-width:560px;margin:0 auto 28px;line-height:1.6}
-.btn{display:inline-flex;gap:8px;align-items:center;padding:12px 22px;border-radius:999px;border:1px solid var(--edge);background:rgba(255,255,255,.14);color:var(--ink);font:600 .95rem Inter,sans-serif;cursor:pointer;transition:.2s;text-decoration:none;margin:4px}
-.btn:hover{background:rgba(255,255,255,.24);transform:translateY(-1px)}
-.btn.primary{background:linear-gradient(135deg,var(--grape),#c026d3)}
-h2{font-family:Fraunces,serif;font-size:2rem;margin:64px 0 20px}
-.tools input{width:100%;padding:12px 18px;border-radius:999px;color:var(--ink);font:inherit;outline:none;margin-bottom:24px}
-.tools input::placeholder{color:var(--soft)}
+.hero h1 .w{display:inline-block;overflow:hidden;padding:0 .05em .14em;margin-bottom:-.14em;vertical-align:bottom}
+.hero h1 .w i{display:inline-block;font-style:normal;animation:word-in 1s var(--ease) both}
+@keyframes word-in{from{opacity:0;translate:0 108%;rotate:-6deg}to{opacity:1;translate:0 0;rotate:0}}
+.hero p{color:var(--soft);max-width:560px;margin:0 auto 28px;line-height:1.6;animation:fade-up 1s var(--ease) .55s both}
+.hero .cta{animation:fade-up 1s var(--ease) .75s both}
+@keyframes fade-up{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;gap:8px;align-items:center;padding:12px 22px;border-radius:999px;border:1px solid var(--edge);background:rgba(255,255,255,.14);color:var(--ink);font:600 .95rem Inter,sans-serif;cursor:pointer;transition:background .25s,transform .25s var(--ease),box-shadow .25s;text-decoration:none;margin:4px;position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 32%,rgba(255,255,255,.5) 50%,transparent 68%);translate:-130% 0;transition:translate .8s var(--ease);pointer-events:none}
+.btn:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
+.btn:hover::after{translate:130% 0}
+.btn:active{transform:translateY(0) scale(.96)}
+.btn.primary{background:linear-gradient(135deg,var(--grape),#c026d3);animation:pulse 3.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(139,92,246,.5)}55%{box-shadow:0 0 0 16px rgba(139,92,246,0)}}
+
+h2{font-family:Fraunces,serif;font-size:2rem;margin:64px 0 20px;position:relative;padding-bottom:10px}
+h2::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;border-radius:2px;background:linear-gradient(90deg,var(--leaf),var(--grape));transition:width 1s var(--ease) .25s}
+h2.in::after{width:130px}
+
+/* ---------- search ---------- */
+.tools input{width:100%;padding:12px 18px;border-radius:999px;color:var(--ink);font:inherit;outline:none;margin-bottom:24px;transition:box-shadow .35s,translate .35s var(--ease),background .35s}
+.tools input::placeholder{color:var(--soft);transition:opacity .3s}
+.tools input:focus{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 3px rgba(163,230,53,.35),0 18px 40px -18px rgba(0,0,0,.7);translate:0 -2px}
+.tools input:focus::placeholder{opacity:.4}
+
+/* ---------- cards ---------- */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
-.card{padding:14px;cursor:pointer;transition:.25s}.card:hover{transform:translateY(-6px)}
-.cover{aspect-ratio:3/4;border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.card{padding:14px;cursor:pointer;transform-style:preserve-3d;transition:transform .45s var(--ease),box-shadow .45s var(--ease),opacity .45s;animation:card-in .8s var(--ease) both;animation-delay:calc(var(--d,0)*.07s)}
+@keyframes card-in{from{opacity:0;translate:0 34px;scale:.94}to{opacity:1;translate:0 0;scale:1}}
+.card:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 40px 70px -28px rgba(0,0,0,.85)}
+.glare{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 60%);opacity:0;transition:opacity .35s;pointer-events:none;z-index:4}
+.card:hover .glare{opacity:1}
+.cover{aspect-ratio:3/4;border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .5s var(--ease),filter .5s}
+.card:hover .cover{transform:scale(1.02);filter:saturate(1.18)}
 .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.35),transparent 40%)}
-.cover .t{font-family:Fraunces,serif;font-size:1.6rem;font-weight:700}
-.cover .n{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;opacity:.85}
+.cover::before{content:"";position:absolute;inset:-40%;z-index:2;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%);translate:-75% 0;transition:translate .9s var(--ease)}
+.card:hover .cover::before{translate:75% 0}
+.cover .t{font-family:Fraunces,serif;font-size:1.6rem;font-weight:700;transition:translate .5s var(--ease)}
+.cover .n{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;opacity:.85;transition:translate .5s var(--ease) .05s}
+.card:hover .cover .t{translate:0 -46px}
+.card:hover .cover .n{translate:0 -6px;opacity:.5}
+.read{position:absolute;left:50%;bottom:14px;translate:-50% 160%;z-index:5;padding:7px 16px;border-radius:999px;background:rgba(10,5,20,.5);border:1px solid rgba(255,255,255,.35);font:600 .8rem Inter,sans-serif;letter-spacing:.04em;transition:translate .5s var(--ease)}
+.card:hover .read{translate:-50% 0}
 .card h3{margin:14px 4px 4px;font-size:1rem}.card p{margin:0 4px 6px;color:var(--soft);font-size:.85rem}
+
+/* ---------- about / footer ---------- */
 .about{padding:36px;line-height:1.7;color:var(--soft)}
 footer{text-align:center;color:var(--soft);font-size:.85rem;padding:30px}
-#reader{position:fixed;inset:0;z-index:50;display:none;background:rgba(10,5,20,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:16px}
-#reader.open{display:flex;flex-direction:column;gap:12px}
-.rbar{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:999px;gap:10px}
+
+/* ---------- reader ---------- */
+#reader{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;gap:12px;padding:16px;background:rgba(10,5,20,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s}
+#reader.open{opacity:1;visibility:visible}
+.rbar{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:999px;gap:10px;translate:0 -30px;opacity:0;transition:translate .6s var(--ease) .05s,opacity .4s .05s}
+#reader.open .rbar{translate:0 0;opacity:1}
 .rbar b{font-family:Fraunces,serif}
-.page{flex:1;overflow:hidden;display:flex}.page iframe{flex:1;border:0;background:#fff}
+.page{flex:1;overflow:hidden;display:flex;scale:.96;opacity:0;transition:scale .6s var(--ease) .1s,opacity .45s .1s}
+#reader.open .page{scale:1;opacity:1}
+.sheet{flex:1;display:flex;min-width:0;animation:sheet-r .55s var(--ease) both}
+.sheet.l{animation-name:sheet-l}
+@keyframes sheet-r{from{opacity:0;translate:40px 0}to{opacity:1;translate:0 0}}
+@keyframes sheet-l{from{opacity:0;translate:-40px 0}to{opacity:1;translate:0 0}}
+.sheet iframe{flex:1;border:0;background:#fff}
 .empty{flex:1;display:grid;place-items:center;text-align:center;padding:30px;color:var(--soft)}
+.empty>div{animation:hover-float 4s ease-in-out infinite}
+@keyframes hover-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+
 @media(max-width:640px){nav a{display:none}.hero{padding:40px 20px}.rbar b{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;translate:0 0}#reader{transition:opacity .01s}}
 </style>
 </head>
 <body>
-<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
-<nav class="glass"><div class="logo">🍇 The <span>Grapevine</span></div><div><a href="#issues">Issues</a><a href="#about">About</a></div></nav>
+<div class="bg" id="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+<div id="prog"></div>
+<nav class="glass"><div class="logo"><i class="g">🍇</i> The <span>Grapevine</span></div><div><a href="#issues">Issues</a><a href="#about">About</a></div></nav>
 <main>
 <section class="hero glass">
 <small>Colchester Royal Grammar School</small>
-<h1>The Grapevine</h1>
+<h1><span class="w"><i>The</i></span> <span class="w"><i>Grapevine</i></span></h1>
 <p>The school magazine written, designed and edited by students in Years 7–11. News, features, creative writing and everything heard through the grapevine.</p>
-<button class="btn primary" onclick="openIssue(0)">Read the latest issue →</button><a class="btn" href="#issues">Browse all issues</a>
+<div class="cta"><button class="btn primary" onclick="openIssue(0)">Read the latest issue →</button><a class="btn" href="#issues">Browse all issues</a></div>
 </section>
-<h2 id="issues">All issues</h2>
-<div class="tools"><input id="q" class="glass" placeholder="Search issues…" oninput="render()"></div>
+<h2 id="issues" class="reveal">All issues</h2>
+<div class="tools"><input id="q" class="glass reveal" placeholder="Search issues…" oninput="render()"></div>
 <div class="grid" id="grid"></div>
-<h2 id="about">About us</h2>
-<div class="about glass">The Grapevine is run by students from Year 7 to Year 11 at Colchester Royal Grammar School. Each issue is put together by our team of writers, editors, photographers and designers. Want to contribute? Speak to the editorial team at school.</div>
+<h2 id="about" class="reveal">About us</h2>
+<div class="about glass reveal">The Grapevine is run by students from Year 7 to Year 11 at Colchester Royal Grammar School. Each issue is put together by our team of writers, editors, photographers and designers. Want to contribute? Speak to the editorial team at school.</div>
 </main>
-<footer>© The Grapevine · Colchester Royal Grammar School</footer>
+<footer class="reveal">© The Grapevine · Colchester Royal Grammar School</footer>
 <div id="reader"><div class="rbar glass"><button class="btn" onclick="step(-1)">‹ Prev</button><b id="rt"></b><div><button class="btn" onclick="step(1)">Next ›</button><button class="btn" onclick="closeIssue()" aria-label="Close">✕</button></div></div><div class="page glass" id="page"></div></div>
 <script>
 /* ===== EDIT YOUR ISSUES HERE =====
@@ -78,15 +156,49 @@ const ISSUES = [
   {title:"Spring 2026", number:"Issue 9", date:"April 2026", blurb:"Science week, staff interviews and puzzles.", pdf:"", colors:["#2563eb","#7c3aed"]}
 ];
 let cur=0;const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
 function render(){const q=$('q').value.toLowerCase();
  $('grid').innerHTML=ISSUES.map((m,i)=>({m,i})).filter(({m})=>(m.title+m.blurb+m.number).toLowerCase().includes(q))
- .map(({m,i})=>`<div class="card glass" onclick="openIssue(${i})"><div class="cover" style="background:linear-gradient(150deg,${m.colors[0]},${m.colors[1]})"><div class="n">The Grapevine · ${m.number}</div><div class="t">${m.title}</div></div><h3>${m.title}</h3><p>${m.date} — ${m.blurb}</p></div>`).join('')||'<p style="color:var(--soft)">No issues found.</p>'}
-function openIssue(i){cur=i;const m=ISSUES[i];$('rt').textContent=m.title+' · '+m.number;
- $('page').innerHTML=m.pdf?`<iframe src="${m.pdf}" title="${m.title}"></iframe>`:`<div class="empty"><div><h3 style="font-family:Fraunces,serif;font-size:1.6rem;color:var(--ink)">${m.title}</h3><p>This issue's PDF hasn't been added yet.</p></div></div>`;
+ .map(({m,i})=>`<div class="card glass" style="--d:${i}" onclick="openIssue(${i})"><div class="cover" style="background:linear-gradient(150deg,${m.colors[0]},${m.colors[1]})"><div class="n">The Grapevine · ${m.number}</div><div class="t">${m.title}</div><span class="read">Read issue</span></div><span class="glare"></span><h3>${m.title}</h3><p>${m.date} — ${m.blurb}</p></div>`).join('')||'<p style="color:var(--soft)">No issues found.</p>'}
+
+function openIssue(i,dir){cur=i;const m=ISSUES[i];$('rt').textContent=m.title+' · '+m.number;
+ const body=m.pdf?`<iframe src="${m.pdf}" title="${m.title}"></iframe>`:`<div class="empty"><div><h3 style="font-family:Fraunces,serif;font-size:1.6rem;color:var(--ink)">${m.title}</h3><p>This issue's PDF hasn't been added yet.</p></div></div>`;
+ $('page').innerHTML=`<div class="sheet${dir<0?' l':''}">${body}</div>`;
  $('reader').classList.add('open');document.body.style.overflow='hidden'}
 function closeIssue(){$('reader').classList.remove('open');document.body.style.overflow=''}
-function step(d){openIssue((cur+d+ISSUES.length)%ISSUES.length)}
+function step(d){openIssue((cur+d+ISSUES.length)%ISSUES.length,d)}
 addEventListener('keydown',e=>{if(!$('reader').classList.contains('open'))return;if(e.key==='Escape')closeIssue();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
+document.querySelectorAll('.reveal,h2').forEach(el=>io.observe(el));
+
+/* scroll progress + nav state */
+const prog=$('prog'),nav=document.querySelector('nav');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);prog.style.width=(p*100)+'%';nav.classList.toggle('scrolled',h.scrollTop>24)},{passive:true});
+
+/* card tilt + glare */
+const grid=$('grid');
+grid.addEventListener('pointermove',e=>{
+  const c=e.target.closest('.card');
+  if(!c){grid.querySelectorAll('.card').forEach(x=>{x.style.setProperty('--rx','0deg');x.style.setProperty('--ry','0deg')});return}
+  const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+  c.style.setProperty('--ry',(px*12).toFixed(2)+'deg');
+  c.style.setProperty('--rx',(-py*12).toFixed(2)+'deg');
+  const g=c.querySelector('.glare');if(g){g.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');g.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')}
+},{passive:true});
+grid.addEventListener('pointerleave',()=>grid.querySelectorAll('.card').forEach(x=>{x.style.setProperty('--rx','0deg');x.style.setProperty('--ry','0deg')}));
+
+/* hero parallax */
+const hero=document.querySelector('.hero');
+addEventListener('pointermove',e=>{if(reduce)return;const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);hero.style.transform=`translate(${x*8}px,${y*6}px)`},{passive:true});
+
+/* floating particles */
+(function(){if(reduce)return;const bg=$('bg');for(let i=0;i<18;i++){const s=document.createElement('span');const grape=i%6===0;s.className='pt'+(grape?' g':'');const sz=grape?18:5+Math.random()*13;
+ s.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;width:${sz}px;height:${sz}px;animation-duration:${(13+Math.random()*17).toFixed(1)}s;animation-delay:${(-Math.random()*32).toFixed(1)}s;--x:${((Math.random()*2-1)*70).toFixed(0)}px`;
+ if(grape)s.textContent='🍇';bg.appendChild(s)}})();
+
 render();
 </script>
 </body>
