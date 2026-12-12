@@ -21,26 +21,25 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Check out the repo
+      - name: Check out repository
         uses: actions/checkout@v4
-
-      - name: Assemble the static site
-        run: |
-          mkdir -p _site
-          cp public/grapevine.html _site/index.html
-          cp public/*.pdf _site/
-          cp public/robots.txt _site/ 2>/dev/null || true
-          cp public/favicon.ico _site/ 2>/dev/null || true
-          touch _site/.nojekyll
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload site artifact
+      - name: Assemble static site
+        run: |
+          test -f public/grapevine.html
+          mkdir -p _site
+          cp -R public/. _site/
+          cp public/grapevine.html _site/index.html
+          touch _site/.nojekyll
+
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
-      - name: Deploy to Pages
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
