@@ -7,7 +7,7 @@
 <meta name="description" content="Read The Grapevine, the e-magazine written by Y7–11 students of Colchester Royal Grammar School.">
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#f4f1ff;--soft:rgba(244,241,255,.7);--edge:rgba(255,255,255,.28);--grape:#8b5cf6;--leaf:#a3e635;--ease:cubic-bezier(.2,.8,.2,1)}
+:root{--ink:#f4f1ff;--soft:rgba(244,241,255,.7);--edge:rgba(255,255,255,.28);--grape:#8b5cf6;--leaf:#a3e635;--ease:cubic-bezier(.2,.8,.2,1);--flip:850ms}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font-family:"Google Sans Text","Google Sans",system-ui,sans-serif;color:var(--ink);min-height:100vh;background:#120a24;overflow-x:hidden}
@@ -54,7 +54,7 @@ main{max-width:1100px;margin:0 auto;padding:0 16px 80px}
 .hero::before{content:"";position:absolute;inset:-2px;border-radius:30px;background:conic-gradient(from 0deg,transparent 0 62%,rgba(163,230,53,.5) 74%,rgba(139,92,246,.6) 86%,transparent 100%);animation:spin 9s linear infinite;opacity:.55;filter:blur(14px);z-index:-1}
 @keyframes spin{to{rotate:360deg}}
 .hero small{letter-spacing:.2em;text-transform:uppercase;color:var(--leaf);font-size:.75rem;font-weight:600;display:inline-block;animation:fade-up .9s var(--ease) .15s both}
-.hero h1{font-family:"Google Sans",system-ui,sans-serif;font-size:clamp(2.6rem,7vw,5rem);line-height:1;margin:16px 0}
+.hero h1{font-family:"Google Sans",system-ui,sans-serif;font-size:clamp(2.6rem,7vw,5rem);line-height:1;margin:16px 0;letter-spacing:-.02em}
 .hero h1 .w{display:inline-block;overflow:hidden;padding:0 .05em .14em;margin-bottom:-.14em;vertical-align:bottom}
 .hero h1 .w i{display:inline-block;font-style:normal;animation:word-in 1s var(--ease) both}
 @keyframes word-in{from{opacity:0;translate:0 108%;rotate:-6deg}to{opacity:1;translate:0 0;rotate:0}}
@@ -71,7 +71,7 @@ main{max-width:1100px;margin:0 auto;padding:0 16px 80px}
 .btn.primary{background:linear-gradient(135deg,var(--grape),#c026d3);animation:pulse 3.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(139,92,246,.5)}55%{box-shadow:0 0 0 16px rgba(139,92,246,0)}}
 
-h2{font-family:"Google Sans",system-ui,sans-serif;font-size:2rem;margin:64px 0 20px;position:relative;padding-bottom:10px}
+h2{font-family:"Google Sans",system-ui,sans-serif;font-size:2rem;margin:64px 0 20px;position:relative;padding-bottom:10px;letter-spacing:-.01em}
 h2::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;border-radius:2px;background:linear-gradient(90deg,var(--leaf),var(--grape));transition:width 1s var(--ease) .25s}
 h2.in::after{width:130px}
 
@@ -88,41 +88,64 @@ h2.in::after{width:130px}
 .card:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 40px 70px -28px rgba(0,0,0,.85)}
 .glare{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 60%);opacity:0;transition:opacity .35s;pointer-events:none;z-index:4}
 .card:hover .glare{opacity:1}
-.cover{aspect-ratio:3/4;border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .5s var(--ease),filter .5s}
+.cover{aspect-ratio:3/4;border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;background-size:cover;background-position:center top;transition:transform .5s var(--ease),filter .5s}
 .card:hover .cover{transform:scale(1.02);filter:saturate(1.18)}
-.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.35),transparent 40%)}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.35),transparent 40%);transition:opacity .4s}
+.cover.photo::after{opacity:0}
 .cover::before{content:"";position:absolute;inset:-40%;z-index:2;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%);translate:-75% 0;transition:translate .9s var(--ease)}
 .card:hover .cover::before{translate:75% 0}
-.cover .t{font-family:"Google Sans",system-ui,sans-serif;font-size:1.6rem;font-weight:700;transition:translate .5s var(--ease)}
-.cover .n{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;opacity:.85;transition:translate .5s var(--ease) .05s}
+.cover .t{font-family:"Google Sans",system-ui,sans-serif;font-size:1.6rem;font-weight:700;transition:translate .5s var(--ease),opacity .3s}
+.cover .n{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;opacity:.85;transition:translate .5s var(--ease) .05s,opacity .3s}
 .card:hover .cover .t{translate:0 -46px}
 .card:hover .cover .n{translate:0 -6px;opacity:.5}
+.cover.photo .t,.cover.photo .n{opacity:0}
 .read{position:absolute;left:50%;bottom:14px;translate:-50% 160%;z-index:5;padding:7px 16px;border-radius:999px;background:rgba(10,5,20,.5);border:1px solid rgba(255,255,255,.35);font:600 .8rem "Google Sans",system-ui,sans-serif;letter-spacing:.04em;transition:translate .5s var(--ease)}
 .card:hover .read{translate:-50% 0}
 .card h3{margin:14px 4px 4px;font-size:1rem}.card p{margin:0 4px 6px;color:var(--soft);font-size:.85rem}
 
-/* ---------- footer ---------- */
 footer{text-align:center;color:var(--soft);font-size:.85rem;padding:30px}
 
 /* ---------- reader ---------- */
 #reader{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;gap:12px;padding:16px;background:rgba(10,5,20,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s}
 #reader.open{opacity:1;visibility:visible}
-.rbar{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:999px;gap:10px;translate:0 -30px;opacity:0;transition:translate .6s var(--ease) .05s,opacity .4s .05s}
+.rbar{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:999px;gap:10px;translate:0 -30px;opacity:0;transition:translate .6s var(--ease) .05s,opacity .4s .05s;flex-wrap:wrap}
 #reader.open .rbar{translate:0 0;opacity:1}
 .rbar b{font-family:"Google Sans",system-ui,sans-serif}
-.page{flex:1;overflow:hidden;display:flex;scale:.96;opacity:0;transition:scale .6s var(--ease) .1s,opacity .45s .1s}
-#reader.open .page{scale:1;opacity:1}
+.rbar .side{display:flex;align-items:center;gap:6px}
+.rbar .btn{padding:9px 16px;font-size:.85rem}
+#pg{font-size:.8rem;color:var(--soft);padding:0 8px;min-width:70px;text-align:center}
+#page{flex:1;overflow:hidden;display:flex;scale:.96;opacity:0;transition:scale .6s var(--ease) .1s,opacity .45s .1s;position:relative}
+#reader.open #page{scale:1;opacity:1}
+
+/* the book */
+#book{position:relative;flex:1;display:flex;align-items:center;justify-content:center;perspective:2400px;perspective-origin:50% 50%}
+.pv{position:relative;background-size:cover;background-position:center;background-color:#fff;box-shadow:0 18px 50px -18px rgba(0,0,0,.8);flex:none}
+.pv.blank{background-image:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border:1px dashed rgba(255,255,255,.25)}
+#book.spread .pv:first-child{border-radius:10px 0 0 10px;box-shadow:inset -26px 0 34px -26px rgba(0,0,0,.4),0 18px 50px -18px rgba(0,0,0,.8)}
+#book.spread .pv:last-child{border-radius:0 10px 10px 0;box-shadow:inset 26px 0 34px -26px rgba(0,0,0,.4),0 18px 50px -18px rgba(0,0,0,.8)}
+#book.single .pv{border-radius:10px}
+.leaf{position:absolute;z-index:6;transform-style:preserve-3d;pointer-events:none;transform-origin:left center;animation:turn-r var(--flip) cubic-bezier(.42,.05,.36,1) both}
+.leaf.prev{transform-origin:right center;animation-name:turn-l}
+.leaf i{position:absolute;inset:0;background-size:cover;background-position:center;background-color:#fff;backface-visibility:hidden;overflow:hidden}
+.leaf .b{transform:rotateY(180deg)}
+.leaf .f::after,.leaf .b::after{content:"";position:absolute;inset:0;opacity:0;animation:shade var(--flip) ease-in-out both}
+.leaf .f::after{background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.05) 55%,transparent)}
+.leaf .b::after{background:linear-gradient(-90deg,rgba(0,0,0,.5),rgba(0,0,0,.05) 55%,transparent)}
+@keyframes turn-r{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
+@keyframes turn-l{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+@keyframes shade{0%{opacity:0}42%{opacity:.85}100%{opacity:0}}
+.hot{position:absolute;top:0;bottom:0;width:38%;z-index:5;cursor:pointer}
+.hot.l{left:0}.hot.r{right:0}
+#load{position:absolute;inset:0;display:grid;place-items:center;gap:14px;z-index:8;color:var(--soft);font-size:.9rem;text-align:center}
+#load.hide{display:none}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.22);border-top-color:var(--leaf);animation:sp .9s linear infinite;margin:0 auto 12px}
+@keyframes sp{to{rotate:360deg}}
 .sheet{flex:1;display:flex;min-width:0;animation:sheet-r .55s var(--ease) both}
-.sheet.l{animation-name:sheet-l}
-@keyframes sheet-r{from{opacity:0;translate:40px 0}to{opacity:1;translate:0 0}}
-@keyframes sheet-l{from{opacity:0;translate:-40px 0}to{opacity:1;translate:0 0}}
 .sheet iframe{flex:1;border:0;background:#fff}
 .empty{flex:1;display:grid;place-items:center;text-align:center;padding:30px;color:var(--soft)}
 .empty h3{font-family:"Google Sans",system-ui,sans-serif;font-size:1.6rem;font-weight:700;color:var(--ink)}
-.empty>div{animation:hover-float 4s ease-in-out infinite}
-@keyframes hover-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
 
-@media(max-width:640px){nav a{display:none}.hero{padding:40px 20px}.rbar b{display:none}}
+@media(max-width:640px){nav a{display:none}.hero{padding:40px 20px}.rbar b{display:none}#pg{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;translate:0 0}#reader{transition:opacity .01s}}
 </style>
 </head>
@@ -142,41 +165,243 @@ footer{text-align:center;color:var(--soft);font-size:.85rem;padding:30px}
 <div class="grid" id="grid"></div>
 </main>
 <footer class="reveal">© The Grapevine · Colchester Royal Grammar School</footer>
-<div id="reader"><div class="rbar glass"><button class="btn" onclick="step(-1)">‹ Prev</button><b id="rt"></b><div><button class="btn" onclick="step(1)">Next ›</button><button class="btn" onclick="closeIssue()" aria-label="Close">✕</button></div></div><div class="page glass" id="page"></div></div>
+
+<div id="reader">
+  <div class="rbar glass">
+    <button class="btn" onclick="step(-1)">‹ Prev</button>
+    <b id="rt"></b>
+    <div class="side">
+      <span id="pg"></span>
+      <a class="btn" id="dl" download>↓ Download</a>
+      <button class="btn" onclick="step(1)">Next ›</button>
+      <button class="btn" onclick="closeIssue()" aria-label="Close">✕</button>
+    </div>
+  </div>
+  <div class="page glass" id="page">
+    <div id="book">
+      <div class="pv" id="pvL"></div>
+      <div class="pv" id="pvR"></div>
+      <div class="hot l" onclick="step(-1)" title="Previous page"></div>
+      <div class="hot r" onclick="step(1)" title="Next page"></div>
+    </div>
+    <div id="load"><div><span class="spin"></span>Loading issue…</div></div>
+  </div>
+</div>
+
 <script>
 /* ===== EDIT YOUR ISSUES HERE =====
-   Put a PDF link in "pdf": a file next to this page (e.g. "issues/winter-2026.pdf")
-   or any public PDF link. Newest issue first. */
+   Newest issue first. "pdf" is the link to that issue's PDF — it is hosted with
+   the app, so this page stays a single file. To add an issue, copy one line
+   below, change the title, date, blurb and link. */
 const ISSUES = [
-  {title:"Winter 2026", number:"Issue 12", date:"December 2026", blurb:"Festive features, sports round-up and the big debate.", pdf:"", colors:["#7c3aed","#db2777"]},
-  {title:"Autumn 2026", number:"Issue 11", date:"October 2026", blurb:"Welcome Year 7s, trips abroad and new clubs.", pdf:"", colors:["#65a30d","#0d9488"]},
-  {title:"Summer 2026", number:"Issue 10", date:"July 2026", blurb:"Exam survival tips, sports day and creative writing.", pdf:"", colors:["#f59e0b","#dc2626"]},
-  {title:"Spring 2026", number:"Issue 9", date:"April 2026", blurb:"Science week, staff interviews and puzzles.", pdf:"", colors:["#2563eb","#7c3aed"]}
+  {title:"Issue 2", date:"June 2026", blurb:"Welcome to the second edition of The Grapevine!", pdf:"/__l5e/assets-v1/b37e664a-ff9c-4c6a-9468-38a4df3671a7/issue-2.pdf", colors:["#7c3aed","#db2777"]},
+  {title:"Issue 1", date:"March 2026", blurb:"Welcome to the first edition of The Grapevine!", pdf:"/__l5e/assets-v1/9c7a4b53-853d-4a8d-8e11-8492132b5454/issue-1.pdf", colors:["#65a30d","#0d9488"]}
 ];
-let cur=0;const $=id=>document.getElementById(id);
+
+const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const PDFJS='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.min.mjs';
+const PDFJS_WORKER='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.worker.min.mjs';
+const FLIP=850;
 
+let cur=0, doc=null, curUrl='', spreads=[], si=0, ratio=1.414, busy=false, pdfjs=null, mode='single';
+const imgCache=new Map(), docCache={};
+
+/* ---------- issue grid ---------- */
 function render(){const q=$('q').value.toLowerCase();
- $('grid').innerHTML=ISSUES.map((m,i)=>({m,i})).filter(({m})=>(m.title+m.blurb+m.number).toLowerCase().includes(q))
- .map(({m,i})=>`<div class="card glass" style="--d:${i}" onclick="openIssue(${i})"><div class="cover" style="background:linear-gradient(150deg,${m.colors[0]},${m.colors[1]})"><div class="n">The Grapevine · ${m.number}</div><div class="t">${m.title}</div><span class="read">Read issue</span></div><span class="glare"></span><h3>${m.title}</h3><p>${m.date} — ${m.blurb}</p></div>`).join('')||'<p style="color:var(--soft)">No issues found.</p>'}
+ $('grid').innerHTML=ISSUES.map((m,i)=>({m,i})).filter(({m})=>(m.title+m.blurb+m.date).toLowerCase().includes(q))
+ .map(({m,i})=>`<div class="card glass" style="--d:${i}" onclick="openIssue(${i})"><div class="cover" data-i="${i}" style="background-image:linear-gradient(150deg,${m.colors[0]},${m.colors[1]})"><div class="n">The Grapevine</div><div class="t">${m.title}</div><span class="read">Read issue</span></div><span class="glare"></span><h3>${m.title}</h3><p>${m.date} — ${m.blurb}</p></div>`).join('')||'<p style="color:var(--soft)">No issues found.</p>'}
 
-function openIssue(i,dir){cur=i;const m=ISSUES[i];$('rt').textContent=m.title+' · '+m.number;
- const body=m.pdf?`<iframe src="${m.pdf}" title="${m.title}"></iframe>`:`<div class="empty"><div><h3>${m.title}</h3><p>This issue's PDF hasn't been added yet.</p></div></div>`;
- $('page').innerHTML=`<div class="sheet${dir<0?' l':''}">${body}</div>`;
- $('reader').classList.add('open');document.body.style.overflow='hidden'}
-function closeIssue(){$('reader').classList.remove('open');document.body.style.overflow=''}
-function step(d){openIssue((cur+d+ISSUES.length)%ISSUES.length,d)}
-addEventListener('keydown',e=>{if(!$('reader').classList.contains('open'))return;if(e.key==='Escape')closeIssue();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+/* ---------- pdf.js ---------- */
+async function loadPdfjs(){
+  if(pdfjs) return pdfjs;
+  const m=await import(PDFJS);
+  try{
+    const b=await (await fetch(PDFJS_WORKER)).blob();
+    m.GlobalWorkerOptions.workerSrc=URL.createObjectURL(b);
+  }catch(e){ m.GlobalWorkerOptions.workerSrc=PDFJS_WORKER; }
+  pdfjs=m; return m;
+}
+async function getDoc(url){
+  if(docCache[url]) return docCache[url];
+  const lib=await loadPdfjs();
+  const d=await lib.getDocument({url, isEvalSupported:false}).promise;
+  docCache[url]=d; return d;
+}
+async function pageImg(d,url,n){
+  const k=url+'#'+n;
+  if(imgCache.has(k)) return imgCache.get(k);
+  const p=await d.getPage(n+1);
+  const v1=p.getViewport({scale:1});
+  const target=Math.min(1500, Math.round(720*(window.devicePixelRatio||1)));
+  const vp=p.getViewport({scale:target/v1.width});
+  const c=document.createElement('canvas');
+  c.width=Math.ceil(vp.width); c.height=Math.ceil(vp.height);
+  await p.render({canvasContext:c.getContext('2d'), viewport:vp}).promise;
+  const u=c.toDataURL('image/jpeg',.82);
+  imgCache.set(k,u); p.cleanup();
+  return u;
+}
 
-/* reveal on scroll */
+/* ---------- book layout ---------- */
+function buildSpreads(total){
+  const s=[];
+  if(mode==='single'){ for(let i=0;i<total;i++) s.push([i]); }
+  else { for(let i=0;i<total;i+=2) s.push(i+1<total?[i,i+1]:[i]); }
+  return s;
+}
+const side=(s,w)=> w==='L' ? (s.length===2? s[0] : null) : (s.length===2? s[1] : s[0]);
+function setPv(el,src){
+  if(src){ el.style.backgroundImage=`url(${src})`; el.classList.remove('blank'); }
+  else { el.style.backgroundImage=''; el.classList.add('blank'); }
+}
+function layout(){
+  mode = innerWidth>=900 ? 'spread' : 'single';
+  const box=$('page').getBoundingClientRect();
+  const availW=box.width-44, availH=box.height-44;
+  let w = mode==='spread' ? Math.min(availW/2, availH/ratio) : Math.min(availW, availH/ratio);
+  w=Math.max(150, w); const h=w*ratio;
+  $('book').className = mode;
+  [$('pvL'),$('pvR')].forEach(el=>{el.style.width=w+'px';el.style.height=h+'px'});
+  $('pvL').style.display = mode==='spread' ? 'block' : 'none';
+}
+function leafRect(el){
+  return `left:${el.offsetLeft}px;top:${el.offsetTop}px;width:${el.offsetWidth}px;height:${el.offsetHeight}px`;
+}
+function counter(){
+  const s=spreads[si];
+  $('pg').textContent = (side(s,'L')!==null? side(s,'L')+1 : s[0]+1) + '–' + (s[s.length-1]+1) + ' / ' + doc.numPages;
+}
+
+/* ---------- rendering a spread ---------- */
+async function showSpread(n){
+  const s=spreads[n];
+  const [L,R]=await Promise.all([
+    side(s,'L')!==null? pageImg(doc,curUrl,side(s,'L')) : Promise.resolve(null),
+    pageImg(doc,curUrl,side(s,'R'))
+  ]);
+  if(si!==n) return;
+  setPv($('pvL'),L); setPv($('pvR'),R);
+  counter();
+  prefetch(n+1); prefetch(n-1);
+}
+function prefetch(n){
+  const s=spreads[n]; if(!s||!doc) return;
+  [side(s,'L'),side(s,'R')].forEach(p=>{ if(p!==null) pageImg(doc,curUrl,p).catch(()=>{}); });
+}
+
+/* ---------- page turn ---------- */
+async function turn(dir){
+  if(busy||!doc) return;
+  const ns=si+dir;
+  if(ns<0||ns>=spreads.length) return;
+  busy=true;
+  const old=spreads[si], next=spreads[ns];
+  const [oL,oR,nL,nR]=await Promise.all([
+    side(old,'L')!==null? pageImg(doc,curUrl,side(old,'L')) : Promise.resolve(null),
+    pageImg(doc,curUrl,side(old,'R')),
+    side(next,'L')!==null? pageImg(doc,curUrl,side(next,'L')) : Promise.resolve(null),
+    pageImg(doc,curUrl,side(next,'R'))
+  ]);
+  if(si+dir!==ns){ busy=false; return; }
+  const front = dir>0 ? oR : oL, back = dir>0 ? nL : nR;
+  const anchor = dir>0 ? $('pvR') : $('pvL');
+  if(!front || !back || reduce){
+    si=ns; layout(); await showSpread(si); busy=false; return;
+  }
+  /* the page that stays put while the leaf swings over it */
+  if(dir>0) setPv($('pvR'), nR); else setPv($('pvL'), nL);
+
+  const leaf=document.createElement('div');
+  leaf.className='leaf'+(dir<0?' prev':'');
+  leaf.style.cssText=leafRect(anchor);
+  leaf.innerHTML=`<i class="f" style="background-image:url(${front})"></i><i class="b" style="background-image:url(${back})"></i>`;
+  $('book').appendChild(leaf);
+  await new Promise(r=>setTimeout(r, FLIP+40));
+  leaf.remove();
+  si=ns; layout(); await showSpread(si);
+  busy=false;
+}
+function step(d){ turn(d); }
+
+/* ---------- open / close ---------- */
+async function openIssue(i){
+  cur=i; const m=ISSUES[i];
+  $('rt').textContent=m.title+' · '+m.date;
+  const dl=$('dl');
+  dl.href=m.pdf||'#';
+  dl.download='The Grapevine — '+m.title+'.pdf';
+  dl.style.display=m.pdf?'inline-flex':'none';
+  $('reader').classList.add('open');
+  document.body.style.overflow='hidden';
+  $('load').classList.remove('hide');
+  if(!m.pdf){
+    doc=null;
+    $('book').innerHTML='<div class="empty"><div><h3>'+m.title+'</h3><p>This issue\'s PDF hasn\'t been added yet.</p></div></div>';
+    $('load').classList.add('hide');
+    return;
+  }
+  try{
+    curUrl=m.pdf;
+    doc=await getDoc(m.pdf);
+    const v=await doc.getPage(1);
+    const vp=v.getViewport({scale:1});
+    ratio=vp.height/vp.width;
+    v.cleanup();
+    layout();
+    spreads=buildSpreads(doc.numPages); si=0;
+    await showSpread(0);
+    $('load').classList.add('hide');
+  }catch(e){
+    /* pdf.js unavailable — fall back to the browser's own PDF viewer */
+    doc=null;
+    $('book').innerHTML=`<div class="sheet"><iframe src="${m.pdf}" title="${m.title}"></iframe></div>`;
+    $('load').classList.add('hide');
+  }
+}
+function closeIssue(){
+  $('reader').classList.remove('open');
+  document.body.style.overflow='';
+  busy=false;
+}
+addEventListener('keydown',e=>{
+  if(!$('reader').classList.contains('open'))return;
+  if(e.key==='Escape')closeIssue();
+  if(e.key==='ArrowRight')step(1);
+  if(e.key==='ArrowLeft')step(-1);
+});
+let rt;
+addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(async()=>{
+  if(!doc) return;
+  const first=spreads[si][0];
+  mode=innerWidth>=900?'spread':'single';
+  spreads=buildSpreads(doc.numPages);
+  si=mode==='single'? first : Math.floor(first/2);
+  layout(); await showSpread(si);
+},220)});
+
+/* ---------- card covers from the real PDFs ---------- */
+async function paintCovers(){
+  for(let i=0;i<ISSUES.length;i++){
+    const m=ISSUES[i]; if(!m.pdf) continue;
+    try{
+      const d=await getDoc(m.pdf);
+      const u=await pageImg(d,m.pdf,0);
+      const c=document.querySelector(`.cover[data-i="${i}"]`);
+      if(c){ c.style.backgroundImage=`url(${u}), linear-gradient(150deg,${m.colors[0]},${m.colors[1]})`; c.classList.add('photo'); }
+    }catch(e){}
+  }
+}
+
+/* ---------- reveal on scroll ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
 document.querySelectorAll('.reveal,h2').forEach(el=>io.observe(el));
 
-/* scroll progress + nav state */
+/* ---------- scroll progress + nav state ---------- */
 const prog=$('prog'),nav=document.querySelector('nav');
 addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);prog.style.width=(p*100)+'%';nav.classList.toggle('scrolled',h.scrollTop>24)},{passive:true});
 
-/* card tilt + glare */
+/* ---------- card tilt + glare ---------- */
 const grid=$('grid');
 grid.addEventListener('pointermove',e=>{
   const c=e.target.closest('.card');
@@ -188,16 +413,17 @@ grid.addEventListener('pointermove',e=>{
 },{passive:true});
 grid.addEventListener('pointerleave',()=>grid.querySelectorAll('.card').forEach(x=>{x.style.setProperty('--rx','0deg');x.style.setProperty('--ry','0deg')}));
 
-/* hero parallax */
+/* ---------- hero parallax ---------- */
 const hero=document.querySelector('.hero');
 addEventListener('pointermove',e=>{if(reduce)return;const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);hero.style.transform=`translate(${x*8}px,${y*6}px)`},{passive:true});
 
-/* floating particles */
+/* ---------- floating particles ---------- */
 (function(){if(reduce)return;const bg=$('bg');for(let i=0;i<18;i++){const s=document.createElement('span');const grape=i%6===0;s.className='pt'+(grape?' g':'');const sz=grape?18:5+Math.random()*13;
  s.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;width:${sz}px;height:${sz}px;animation-duration:${(13+Math.random()*17).toFixed(1)}s;animation-delay:${(-Math.random()*32).toFixed(1)}s;--x:${((Math.random()*2-1)*70).toFixed(0)}px`;
  if(grape)s.textContent='🍇';bg.appendChild(s)}})();
 
 render();
+('requestIdleCallback' in window? requestIdleCallback : (f)=>setTimeout(f,1200))(paintCovers);
 </script>
 </body>
 </html>
